@@ -71,6 +71,10 @@
       <div class="project-screen-bar">
         <button class="project-back" id="back-home" type="button">← All projects</button>
         <h1 id="project-title" aria-live="polite"></h1>
+        <div class="project-screen-actions">
+          <span class="fullscreen-status" id="fullscreen-status" role="status" aria-live="polite"></span>
+          <button class="project-fullscreen" id="toggle-fullscreen" type="button" aria-pressed="false">Fullscreen</button>
+        </div>
       </div>
       <iframe class="project-frame" id="project-frame" title="Selected EDVSTR project" src="about:blank"></iframe>
     </section>
@@ -92,6 +96,8 @@
       const footer = document.querySelector(".site-footer");
       const frame = document.querySelector("#project-frame");
       const title = document.querySelector("#project-title");
+      const fullscreenButton = document.querySelector("#toggle-fullscreen");
+      const fullscreenStatus = document.querySelector("#fullscreen-status");
 
       function showProject(key) {
         const project = projects[key];
@@ -125,6 +131,30 @@
       document.querySelector("#back-home").addEventListener("click", () => {
         showHome();
       });
+
+      fullscreenButton.addEventListener("click", async () => {
+        fullscreenStatus.textContent = "";
+        try {
+          if (document.fullscreenElement === screen) {
+            await document.exitFullscreen();
+          } else if (screen.requestFullscreen) {
+            await screen.requestFullscreen();
+          } else {
+            fullscreenStatus.textContent = "Fullscreen is not supported in this browser.";
+          }
+        } catch (error) {
+          fullscreenStatus.textContent = error instanceof Error
+            ? error.message
+            : "Could not change fullscreen mode.";
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        const isFullscreen = document.fullscreenElement === screen;
+        fullscreenButton.textContent = isFullscreen ? "Exit fullscreen" : "Fullscreen";
+        fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
+      });
+
     })();
   </script>
 </body>
