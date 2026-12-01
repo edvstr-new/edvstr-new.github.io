@@ -118,25 +118,13 @@
 
       document.querySelectorAll("[data-project]").forEach((button) => {
         button.addEventListener("click", () => {
-          const key = button.dataset.project;
-          history.pushState({ project: key }, "", `#${key}`);
-          showProject(key);
+          showProject(button.dataset.project);
         });
       });
 
       document.querySelector("#back-home").addEventListener("click", () => {
-        history.pushState({}, "", location.pathname);
         showHome();
       });
-
-      window.addEventListener("popstate", () => {
-        const key = location.hash.slice(1);
-        if (projects[key]) showProject(key);
-        else showHome();
-      });
-
-      const initialProject = location.hash.slice(1);
-      if (projects[initialProject]) showProject(initialProject);
     })();
   </script>
 </body>
