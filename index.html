@@ -1,326 +1,76 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Rabattkoder och instruktioner för en gratis liten varm dryck i 7-Eleven Sverige-appen och Pressbyrån-appen. Inte kopplad till kedjorna.">
-<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>Gratis varm dryck | 7-Eleven och Pressbyrån</title>
-<style>
-/* Layout: en smal läsfåra, rubrik överst, ett varningsfält, fem steg i en lodrät lista, kodrutan som tyngdpunkt i steg 4 */
-:root {
-  --bg: #f2f5f7;
-  --surface: #ffffff;
-  --fg: #14212b;
-  --muted: #4d5d6a;
-  --line: #d7dfe5;
-  --accent: #1d4ed8;
-  --accent-fg: #ffffff;
-  --code-bg: #14212b;
-  --code-fg: #ffffff;
-  --notice-bg: #fff4d6;
-  --notice-fg: #4a3500;
-  --notice-line: #e6c36a;
-  --ok: #15803d;
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e151b;
-    --surface: #17212a;
-    --fg: #eaf0f5;
-    --muted: #a3b2be;
-    --line: #2b3945;
-    --accent: #7ea2ff;
-    --accent-fg: #0a1220;
-    --code-bg: #05090d;
-    --code-fg: #ffffff;
-    --notice-bg: #2c2410;
-    --notice-fg: #f3deaa;
-    --notice-line: #6b5518;
-    --ok: #4ade80;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e151b;
-  --surface: #17212a;
-  --fg: #eaf0f5;
-  --muted: #a3b2be;
-  --line: #2b3945;
-  --accent: #7ea2ff;
-  --accent-fg: #0a1220;
-  --code-bg: #05090d;
-  --code-fg: #ffffff;
-  --notice-bg: #2c2410;
-  --notice-fg: #f3deaa;
-  --notice-line: #6b5518;
-  --ok: #4ade80;
-  color-scheme: dark;
-}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
-<style>
-* { box-sizing: border-box; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
-  padding-block: 40px 56px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
-h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 7vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  margin: 0;
-}
-.lead { font-size: 1.15rem; color: var(--muted); margin: 0; text-wrap: pretty; }
-.notice {
-  background: var(--notice-bg);
-  color: var(--notice-fg);
-  border: 1px solid var(--notice-line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-.notice strong { font-weight: 600; }
-h2 {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  margin: 0;
-}
-ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
-ol.steps > li {
-  counter-increment: step;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 18px 18px 64px;
-  position: relative;
-  min-width: 0;
-}
-ol.steps > li::before {
-  content: counter(step);
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-fg);
-  font-family: var(--font-display);
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-}
-ol.steps p { margin: 0; text-wrap: pretty; }
-ol.steps p + p { margin-top: 8px; }
-.hint { color: var(--muted); font-size: 0.95rem; }
-.warn { font-weight: 600; }
-.code-box {
-  margin-top: 14px;
-  background: var(--code-bg);
-  color: var(--code-fg);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.code {
-  font-family: var(--font-mono);
-  font-size: clamp(2rem, 9vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  user-select: all;
-  -webkit-user-select: all;
-}
-.copy-btn {
-  appearance: none;
-  border: 0;
-  cursor: pointer;
-  background: var(--accent);
-  color: var(--accent-fg);
-  font: 600 1.1rem var(--font-body);
-  padding: 16px 26px;
-  border-radius: 10px;
-  min-height: 56px;
-  flex: 1 1 200px;
-}
-.copy-btn:hover { filter: brightness(1.08); }
-.copy-btn:focus-visible { outline: 3px solid var(--code-fg); outline-offset: 3px; }
-.copy-btn.done { background: var(--ok); color: #fff; }
-.copy-status { flex-basis: 100%; font-size: 0.9rem; margin: -4px 0 0; min-height: 1.3em; color: var(--code-fg); opacity: 0.85; }
-footer {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-footer p { margin: 0; }
-footer p + p { margin-top: 8px; }
-@media (max-width: 480px) {
-  body { font-size: 16px; }
-  ol.steps > li { padding: 16px 14px 16px 56px; }
-  ol.steps > li::before { left: 12px; top: 14px; width: 32px; height: 32px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .copy-btn { transition: background 0.15s ease, filter 0.15s ease; }
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101715">
+  <meta name="description" content="Explore Pong Arcade, QuizCove, and free drink offers from EDVSTR.">
+  <title>EDVSTR — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270277550381310" crossorigin="anonymous"></script>
 </head>
 <body>
-<main class="wrap">
-  <header style="display:flex;flex-direction:column;gap:14px;">
-    <h1>Få gratis liten varm dryck på 7-Eleven Sverige</h1>
-    <p class="lead">Få gratis liten varm dryck på valfri 7-Eleven i Sverige. Avvikelser kan förekomma.</p>
-  </header>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="EDVSTR home">EDVSTR<span>.</span></a>
+      <span class="topbar-label">INDEPENDENT PROJECTS</span>
+    </header>
 
-  <div class="notice" role="note">
-    <strong>Viktigt:</strong> Den här hemsidan är inte ägd, driven eller sponsrad av 7-Eleven. Den har ingen koppling till 7-Eleven. Det är en privatpersons sida som delar en inbjudningskod. Erbjudandet kommer från 7-Eleven Sveriges egen app, och dess villkor kan ändras utan att den här sidan uppdateras.
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> MADE TO PLAY, LEARN, AND EXPLORE</p>
+        <h1 id="page-title">Pick your<br><span>next world.</span></h1>
+        <p class="intro-copy">Three different projects, one place to start.</p>
+      </section>
+
+      <nav class="project-grid" aria-label="Projects">
+        <a class="project-card project-pong" href="./Pong/">
+          <div class="project-art pong-art" aria-hidden="true">
+            <span class="court-line"></span>
+            <span class="paddle paddle-left"></span>
+            <span class="paddle paddle-right"></span>
+            <span class="pong-ball"></span>
+            <span class="score">07 <i>:</i> 05</span>
+          </div>
+          <div class="card-meta"><span>01 / ARCADE</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <h2>Pong Arcade</h2>
+          <p>Play, practice your reads, and explore the arcade.</p>
+          <span class="card-link">Open Pong <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project-card project-quiz" href="./QuizCove/">
+          <div class="project-art quiz-art" aria-hidden="true">
+            <span class="quiz-sheet sheet-back"></span>
+            <span class="quiz-sheet sheet-front"><i></i><i></i><i></i><b>∑</b></span>
+            <span class="quiz-stamp">STUDY<br>MODE</span>
+          </div>
+          <div class="card-meta"><span>02 / STUDY</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <h2>QuizCove</h2>
+          <p>Build a study session with quizzes, flashcards, and plans.</p>
+          <span class="card-link">Start studying <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="project-card project-free" href="./Free/">
+          <div class="project-art free-art" aria-hidden="true">
+            <span class="free-ticket"><small>WARM DRINK</small><strong>FREE</strong><i>7-ELEVEN · PRESSBYRÅN</i></span>
+            <span class="ticket-notch notch-left"></span>
+            <span class="ticket-notch notch-right"></span>
+          </div>
+          <div class="card-meta"><span>03 / OFFERS</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <h2>Free</h2>
+          <p>Warm-drink offers for 7-Eleven and Pressbyrån.</p>
+          <span class="card-link">View offers <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>EDVSTR<span class="footer-dot">.</span></span>
+      <span>THREE PROJECTS · ONE HOME</span>
+    </footer>
   </div>
-
-  <section style="display:flex;flex-direction:column;gap:16px;">
-    <h2>Instruktioner:</h2>
-    <ol class="steps">
-      <li>
-        <p>Gå in på App Store eller Google Play och ladda ner appen <strong>7-Eleven Sverige</strong>.</p>
-      </li>
-      <li>
-        <p>Öppna appen efter nedladdningen och skapa ett konto.</p>
-        <p class="warn">Använd ditt telefonnummer. Annars får du ingen gratis liten varm dryck.</p>
-      </li>
-      <li>
-        <p>Nästa steg är att ange att du är född senast för 16 år sedan, och skriv in vad du vill i fältet Förnamn.</p>
-      </li>
-      <li>
-        <p>Nu är du vid sista delen. Skriv in rabattkoden i fältet Inbjudningskod och fortsätt.</p>
-        <div class="code-box">
-          <span class="code" id="invite-code">YT55SS</span>
-          <button type="button" class="copy-btn" id="copy-btn">Kopiera text</button>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        </div>
-      </li>
-      <li>
-        <p><strong>Nästan där!</strong> Tryck på knappen <strong>Min Sida</strong> och därifrån på knappen <strong>Deals &amp; Treats</strong>. Där ska din gratis lilla dryck-kupong finnas.</p>
-        <p>Tryck på den så visas en QR-kod. Skanna den vid köpet för 100 % rabatt på en liten varm dryck.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section style="display:flex;flex-direction:column;gap:16px;">
-    <h2>Få gratis liten varm dryck på Pressbyrån</h2>
-    <p class="lead">Få gratis liten varm dryck på valfri Pressbyrån i Sverige. Avvikelser kan förekomma.</p>
-
-    <div class="notice" role="note">
-      <strong>Viktigt:</strong> Den här hemsidan är inte ägd, driven eller sponsrad av Pressbyrån. Den har ingen koppling till Pressbyrån. Det är en privatpersons sida som delar en inbjudningskod. Erbjudandet kommer från Pressbyråns egen app, och dess villkor kan ändras utan att den här sidan uppdateras.
-    </div>
-
-    <h2>Instruktioner:</h2>
-    <ol class="steps">
-      <li>
-        <p>Gå in på App Store eller Google Play och ladda ner appen <strong>Pressbyrån</strong>.</p>
-      </li>
-      <li>
-        <p>Öppna appen efter nedladdningen och skapa ett konto.</p>
-        <p class="warn">Använd ditt telefonnummer. Annars får du ingen gratis liten varm dryck.</p>
-      </li>
-      <li>
-        <p>Nästa steg är att ange att du är född senast för 16 år sedan, och skriv in vad du vill i fältet Förnamn.</p>
-      </li>
-      <li>
-        <p>Nu är du vid sista delen. Skriv in rabattkoden i fältet Inbjudningskod och fortsätt.</p>
-        <div class="code-box">
-          <span class="code" id="pressbyran-invite-code">azzIGENn</span>
-          <button type="button" class="copy-btn">Kopiera text</button>
-          <p class="copy-status" role="status" aria-live="polite"></p>
-        </div>
-      </li>
-      <li>
-        <p><strong>Nästan där!</strong> Tryck på knappen <strong>Min Sida</strong> och därifrån på knappen <strong>Deals &amp; Treats</strong>. Där ska din gratis lilla dryck-kupong finnas.</p>
-        <p>Tryck på den så visas en QR-kod. Skanna den vid köpet för 100 % rabatt på en liten varm dryck.</p>
-      </li>
-    </ol>
-  </section>
-
-  <footer>
-    <p>Den här sidan är inte ägd av, sponsrad av eller på något sätt kopplad till 7-Eleven, 7-Eleven Sverige eller Pressbyrån. Alla namn och varumärken tillhör sina respektive ägare.</p>
-    <p>Sidan innehåller personliga inbjudningskoder. Erbjudandena och deras villkor bestäms av respektive kedja och kan avvika från det som beskrivs här.</p>
-  </footer>
-</main>
-
-<script>
-(function () {
-  var codeBoxes = document.querySelectorAll('.code-box');
-
-  function selectCode(codeEl) {
-    var range = document.createRange();
-    range.selectNodeContents(codeEl);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  }
-
-  codeBoxes.forEach(function (box) {
-    var btn = box.querySelector('.copy-btn');
-    var status = box.querySelector('.copy-status');
-    var codeEl = box.querySelector('.code');
-    var timer;
-
-    function showCopied() {
-      btn.textContent = 'Kopierad!';
-      btn.classList.add('done');
-      status.textContent = 'Rabattkoden ' + codeEl.textContent.trim() + ' är kopierad.';
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        btn.textContent = 'Kopiera text';
-        btn.classList.remove('done');
-        status.textContent = '';
-      }, 2500);
-    }
-
-    function showFallback() {
-      selectCode(codeEl);
-      status.textContent = 'Koden är markerad. Tryck och håll, välj Kopiera.';
-    }
-
-    btn.addEventListener('click', function () {
-    var text = codeEl.textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showCopied, function () {
-        try {
-          selectCode(codeEl);
-          if (document.execCommand && document.execCommand('copy')) { showCopied(); return; }
-        } catch (e) {}
-        showFallback();
-      });
-    } else {
-      try {
-        selectCode(codeEl);
-        if (document.execCommand && document.execCommand('copy')) { showCopied(); return; }
-      } catch (e) {}
-      showFallback();
-    }
-  });
-  });
-})();
-</script>
 </body>
 </html>
