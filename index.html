@@ -135,10 +135,10 @@
       fullscreenButton.addEventListener("click", async () => {
         fullscreenStatus.textContent = "";
         try {
-          if (document.fullscreenElement === screen) {
+          if (document.fullscreenElement === frame) {
             await document.exitFullscreen();
-          } else if (screen.requestFullscreen) {
-            await screen.requestFullscreen();
+          } else if (frame.requestFullscreen) {
+            await frame.requestFullscreen();
           } else {
             fullscreenStatus.textContent = "Fullscreen is not supported in this browser.";
           }
@@ -150,7 +150,7 @@
       });
 
       document.addEventListener("fullscreenchange", () => {
-        const isFullscreen = document.fullscreenElement === screen;
+        const isFullscreen = document.fullscreenElement === frame;
         fullscreenButton.textContent = isFullscreen ? "Exit fullscreen" : "Fullscreen";
         fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
       });
