@@ -19,7 +19,7 @@
       <span class="topbar-label">INDEPENDENT PROJECTS</span>
     </header>
 
-    <main>
+    <main id="home-screen">
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow"><span></span> MADE TO PLAY, LEARN, AND EXPLORE</p>
         <h1 id="page-title">Pick your<br><span>next world.</span></h1>
@@ -27,7 +27,7 @@
       </section>
 
       <nav class="project-grid" aria-label="Projects">
-        <a class="project-card project-pong" href="./Pong/">
+        <button class="project-card project-pong" type="button" data-project="pong">
           <div class="project-art pong-art" aria-hidden="true">
             <span class="court-line"></span>
             <span class="paddle paddle-left"></span>
@@ -39,9 +39,9 @@
           <h2>Pong Arcade</h2>
           <p>Play, practice your reads, and explore the arcade.</p>
           <span class="card-link">Open Pong <span aria-hidden="true">→</span></span>
-        </a>
+        </button>
 
-        <a class="project-card project-quiz" href="./QuizCove/">
+        <button class="project-card project-quiz" type="button" data-project="quizcove">
           <div class="project-art quiz-art" aria-hidden="true">
             <span class="quiz-sheet sheet-back"></span>
             <span class="quiz-sheet sheet-front"><i></i><i></i><i></i><b>∑</b></span>
@@ -51,9 +51,9 @@
           <h2>QuizCove</h2>
           <p>Build a study session with quizzes, flashcards, and plans.</p>
           <span class="card-link">Start studying <span aria-hidden="true">→</span></span>
-        </a>
+        </button>
 
-        <a class="project-card project-free" href="./Free/">
+        <button class="project-card project-free" type="button" data-project="free">
           <div class="project-art free-art" aria-hidden="true">
             <span class="free-ticket"><small>WARM DRINK</small><strong>FREE</strong><i>7-ELEVEN · PRESSBYRÅN</i></span>
             <span class="ticket-notch notch-left"></span>
@@ -63,14 +63,81 @@
           <h2>Free</h2>
           <p>Warm-drink offers for 7-Eleven and Pressbyrån.</p>
           <span class="card-link">View offers <span aria-hidden="true">→</span></span>
-        </a>
+        </button>
       </nav>
     </main>
+
+    <section class="project-screen" id="project-screen" aria-labelledby="project-title" hidden>
+      <div class="project-screen-bar">
+        <button class="project-back" id="back-home" type="button">← All projects</button>
+        <h1 id="project-title" aria-live="polite"></h1>
+      </div>
+      <iframe class="project-frame" id="project-frame" title="Selected EDVSTR project" src="about:blank"></iframe>
+    </section>
 
     <footer class="site-footer">
       <span>EDVSTR<span class="footer-dot">.</span></span>
       <span>THREE PROJECTS · ONE HOME</span>
     </footer>
   </div>
+  <script>
+    (() => {
+      const projects = {
+        pong: { title: "Pong Arcade", path: "./Pong/" },
+        quizcove: { title: "QuizCove", path: "./QuizCove/" },
+        free: { title: "Free drink offers", path: "./Free/" }
+      };
+      const home = document.querySelector("#home-screen");
+      const screen = document.querySelector("#project-screen");
+      const footer = document.querySelector(".site-footer");
+      const frame = document.querySelector("#project-frame");
+      const title = document.querySelector("#project-title");
+
+      function showProject(key) {
+        const project = projects[key];
+        if (!project) {
+          showHome();
+          return;
+        }
+        home.hidden = true;
+        footer.hidden = true;
+        screen.hidden = false;
+        title.textContent = project.title;
+        frame.title = project.title;
+        frame.src = project.path;
+        document.title = `${project.title} | EDVSTR`;
+      }
+
+      function showHome() {
+        screen.hidden = true;
+        home.hidden = false;
+        footer.hidden = false;
+        frame.src = "about:blank";
+        document.title = "EDVSTR — Home";
+      }
+
+      document.querySelectorAll("[data-project]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const key = button.dataset.project;
+          history.pushState({ project: key }, "", `#${key}`);
+          showProject(key);
+        });
+      });
+
+      document.querySelector("#back-home").addEventListener("click", () => {
+        history.pushState({}, "", location.pathname);
+        showHome();
+      });
+
+      window.addEventListener("popstate", () => {
+        const key = location.hash.slice(1);
+        if (projects[key]) showProject(key);
+        else showHome();
+      });
+
+      const initialProject = location.hash.slice(1);
+      if (projects[initialProject]) showProject(initialProject);
+    })();
+  </script>
 </body>
 </html>

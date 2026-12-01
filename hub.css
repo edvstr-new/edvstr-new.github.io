@@ -106,6 +106,10 @@ h1 span { color: var(--mint); }
   min-width: 0;
   display: flex;
   flex-direction: column;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   padding: 12px 12px 20px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -124,6 +128,35 @@ h1 span { color: var(--mint); }
 .project-card:focus-visible, .wordmark:focus-visible {
   outline: 3px solid var(--mint);
   outline-offset: 4px;
+}
+
+.project-screen[hidden] { display: none; }
+.project-screen { min-height: calc(100vh - 135px); }
+.project-screen-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-back {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: var(--text);
+  background: var(--surface);
+  font: 500 11px var(--mono);
+  cursor: pointer;
+}
+.project-back:hover { border-color: var(--mint); }
+.project-back:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.project-screen-bar h1 { margin: 0; font-size: 20px; }
+.project-frame {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 200px);
+  border: 0;
+  background: var(--bg);
 }
 
 .project-art {
